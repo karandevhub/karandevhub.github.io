@@ -283,7 +283,7 @@ export const projects: Project[] = [
         "To keep you signed in, the app saves your sign-in session on your device, along with small settings such as when you last read your activity. These are removed when you sign out or uninstall the app.",
       collected: {
         inShort:
-          "We collect only what is needed to run your shared groups, show it only to the people in those groups, and never sell it or use it for ads.",
+          "In short: we collect only what is needed to run your shared groups, show it only to the people in those groups, and never sell it or use it for ads.",
         sections: [
           {
             heading: "Information we collect",
