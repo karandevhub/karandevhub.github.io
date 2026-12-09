@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check, Mail } from "lucide-react";
 import { SEO } from "@/constants";
-import { APP_SUPPORT_EMAIL, appPath, privacyUrlOf, projects } from "@/data/projects";
+import { appPath, privacyUrlOf, projects, supportEmailOf } from "@/data/projects";
 import SectionLabel from "@/components/ui/SectionLabel";
 import AppStatusBadge from "@/components/apps/AppStatusBadge";
 import PhoneFrame from "@/components/apps/PhoneFrame";
@@ -308,7 +308,7 @@ export default async function AppLandingPage({ params }: { params: Promise<{ slu
               </a>
             )}
             <a
-              href={`mailto:${APP_SUPPORT_EMAIL}?subject=${encodeURIComponent(project.title)}`}
+              href={`mailto:${supportEmailOf(project)}?subject=${encodeURIComponent(project.title)}`}
               className="inline-flex items-center gap-1.5 text-text-secondary transition-colors hover:text-accent"
             >
               <Mail className="h-3.5 w-3.5" />

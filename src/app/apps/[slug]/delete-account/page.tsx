@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Mail } from "lucide-react";
 import { SEO } from "@/constants";
-import { APP_SUPPORT_EMAIL, deleteAccountPath, projects } from "@/data/projects";
+import { deleteAccountPath, projects, supportEmailOf } from "@/data/projects";
 
 const withDeletion = projects.filter((p) => p.accountDeletion);
 
@@ -46,7 +46,8 @@ export default async function DeleteAccountPage({ params }: { params: Promise<{ 
     notFound();
   }
   const deletion = project.accountDeletion;
-  const mailto = `mailto:${APP_SUPPORT_EMAIL}?subject=${encodeURIComponent(deletion.requestSubject)}`;
+  const email = supportEmailOf(project);
+  const mailto = `mailto:${email}?subject=${encodeURIComponent(deletion.requestSubject)}`;
 
   return (
     <main className="min-h-screen bg-bg-primary px-6 pb-24 pt-32 lg:px-10">
@@ -74,7 +75,7 @@ export default async function DeleteAccountPage({ params }: { params: Promise<{ 
         <Section title="How to request deletion">
           <ol className="list-decimal space-y-2 pl-5 leading-relaxed text-text-secondary">
             <li>
-              Email <span className="text-text-primary">{APP_SUPPORT_EMAIL}</span> from the email
+              Email <span className="text-text-primary">{email}</span> from the email
               address you use to sign in to {project.title}.
             </li>
             <li>

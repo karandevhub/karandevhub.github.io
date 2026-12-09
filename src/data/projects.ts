@@ -2,6 +2,8 @@ import type { Project } from "@/types";
 
 export const APP_SUPPORT_EMAIL = "kids.cocoloops@gmail.com";
 
+const FLATKITTY_EMAIL = "karandev.github@gmail.com";
+
 const screens = (slug: string, count: number) =>
   Array.from({ length: count }, (_, i) => `/apps/${slug}/screen-${i + 1}.jpg`);
 
@@ -274,6 +276,7 @@ export const projects: Project[] = [
     tech: ["React Native", "TypeScript", "Supabase", "Postgres", "React Query"],
     icon: "/apps/flatkitty.png",
     accent: "#0f766e",
+    supportEmail: FLATKITTY_EMAIL,
     status: "coming-soon",
     links: {},
     privacy: {
@@ -307,7 +310,7 @@ export const projects: Project[] = [
           },
           {
             heading: "Keeping and deleting your information",
-            body: `We keep your information while your account is active. To delete your account and the personal information linked to it, follow the steps at karandevhub.github.io/apps/flatkitty/delete-account or email ${APP_SUPPORT_EMAIL} from the email address you sign in with, and we will delete it within 30 days. Expenses you added to a group may stay in that group's records without your name, so the group's totals still add up.`,
+            body: `We keep your information while your account is active. To delete your account and the personal information linked to it, follow the steps at karandevhub.github.io/apps/flatkitty/delete-account or email ${FLATKITTY_EMAIL} from the email address you sign in with, and we will delete it within 30 days. Expenses you added to a group may stay in that group's records without your name, so the group's totals still add up.`,
           },
           {
             heading: "Children's privacy",
@@ -453,6 +456,8 @@ export const projects: Project[] = [
 ];
 
 export const appPath = (slug: string) => `/apps/${slug}`;
+
+export const supportEmailOf = (project: Project) => project.supportEmail ?? APP_SUPPORT_EMAIL;
 
 export const privacyPath = (slug: string) => `${appPath(slug)}/privacy`;
 

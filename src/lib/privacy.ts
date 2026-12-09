@@ -1,14 +1,14 @@
 import type { PolicySection, Project } from "@/types";
-import { APP_SUPPORT_EMAIL } from "@/data/projects";
+import { supportEmailOf } from "@/data/projects";
 
-const closingSections = (): PolicySection[] => [
+const closingSections = (email: string): PolicySection[] => [
   {
     heading: "Changes to this policy",
     body: 'If this policy changes, the updated version will be posted on this page with a new "Last updated" date.',
   },
   {
     heading: "Contact",
-    body: `If you have any questions about this policy, contact us at ${APP_SUPPORT_EMAIL}.`,
+    body: `If you have any questions about this policy, contact us at ${email}.`,
   },
 ];
 
@@ -29,7 +29,7 @@ export function privacySections(project: Project): PolicySection[] {
       ...policy.collected.sections,
       { heading: "Information stored on your device", body: policy.storedOnDevice },
       ...(policy.extraSections ?? []),
-      ...closingSections(),
+      ...closingSections(supportEmailOf(project)),
     ];
   }
   return [
@@ -58,6 +58,6 @@ export function privacySections(project: Project): PolicySection[] {
       heading: "Data sharing and selling",
       body: "We do not share, sell or rent any information to anyone.",
     },
-    ...closingSections(),
+    ...closingSections(supportEmailOf(project)),
   ];
 }

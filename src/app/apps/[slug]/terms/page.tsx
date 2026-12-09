@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { SEO } from "@/constants";
-import { APP_SUPPORT_EMAIL, projects, termsPath } from "@/data/projects";
+import { projects, supportEmailOf, termsPath } from "@/data/projects";
 
 const withTerms = projects.filter((p) => p.terms);
 
@@ -40,7 +40,7 @@ export default async function TermsPage({ params }: { params: Promise<{ slug: st
     ...project.terms.sections,
     {
       heading: "Contact",
-      body: `If you have any questions about these terms, contact us at ${APP_SUPPORT_EMAIL}.`,
+      body: `If you have any questions about these terms, contact us at ${supportEmailOf(project)}.`,
     },
   ];
 
