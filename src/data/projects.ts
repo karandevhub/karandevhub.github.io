@@ -264,6 +264,125 @@ export const projects: Project[] = [
     },
     featured: true,
   },
+  {
+    slug: "flatkitty",
+    title: "FlatKitty",
+    tagline: "Shared money for flats, trips and families.",
+    description:
+      "Pool a budget with your flatmates, log every expense, see who put in what and settle up fairly. Live for everyone in the group, with an activity log nobody can change.",
+    tags: ["Finance", "Shared expenses"],
+    tech: ["React Native", "TypeScript", "Supabase", "Postgres", "React Query"],
+    icon: "/apps/flatkitty.png",
+    accent: "#0f766e",
+    status: "coming-soon",
+    links: {},
+    privacy: {
+      lastUpdated: "10 December 2026",
+      summary: "FlatKitty is an app for sharing a budget and expenses with a group.",
+      storedOnDevice:
+        "To keep you signed in, the app saves your sign-in session on your device, along with small settings such as when you last read your activity. These are removed when you sign out or uninstall the app.",
+      collected: {
+        inShort:
+          "In short: we collect only what is needed to run your shared groups, show it only to the people in those groups, and never sell it or use it for ads.",
+        sections: [
+          {
+            heading: "Information we collect",
+            body: "When you sign in with Google, we receive your name, email address and profile photo from your Google account. You can also add a UPI ID to your profile so group members can pay you. When you use the app, we store the groups you create or join, the expense lists in them, money added to a budget, expenses (what they were for, the amount, the date and who paid), settle-up payments and a log of these changes.",
+          },
+          {
+            heading: "How we use your information",
+            body: "We use this information only to run FlatKitty: to sign you in, to show your groups, budgets and expenses, to work out who owes whom, and to show the group's activity. We do not use it for advertising, and the app contains no analytics or tracking tools.",
+          },
+          {
+            heading: "Who can see your information",
+            body: "Your name, profile photo and UPI ID, and the money and expenses you add, are visible only to the members of the groups you belong to. People outside a group cannot see anything in it. Each group's activity log records who made each change and cannot be edited or deleted by anyone, so everyone can trust the history.",
+          },
+          {
+            heading: "Where your information is stored",
+            body: "Your information is stored in a database hosted by Supabase, our backend provider. It is sent over encrypted connections (HTTPS), and access is restricted by database rules so that each person can only reach the groups they belong to.",
+          },
+          {
+            heading: "Third-party services",
+            body: "FlatKitty uses Google Sign-In to sign you in and Supabase to store and sync your data. Each handles information under its own privacy policy. If you choose to pay someone with UPI, the app opens your UPI app with the amount filled in; the payment happens entirely in your UPI app, and FlatKitty never sees your bank or card details. The app does not include advertising or social media services.",
+          },
+          {
+            heading: "Keeping and deleting your information",
+            body: `We keep your information while your account is active. To delete your account and the personal information linked to it, email ${APP_SUPPORT_EMAIL} from the email address you sign in with, and we will delete it within 30 days. Expenses you added to a group may stay in that group's records without your name, so the group's totals still add up.`,
+          },
+          {
+            heading: "Children's privacy",
+            body: "FlatKitty is not intended for children under 13, and we do not knowingly collect information from them. If you believe a child has given us information, contact us and we will delete it.",
+          },
+          {
+            heading: "Data sharing and selling",
+            body: "We do not sell or rent your information. We share it only with the members of your groups, as described above, and with the service providers that run the app.",
+          },
+        ],
+      },
+    },
+    landing: {
+      headline: "Shared money, sorted.",
+      intro:
+        "Pool a budget with your flatmates, log every expense and settle up fairly. Everyone sees the same numbers, live, with a full history of who did what.",
+      stats: [
+        { value: "2", label: "Ways to share" },
+        { value: "Live", label: "For everyone" },
+        { value: "1 tap", label: "To settle" },
+        { value: "0", label: "Ads" },
+      ],
+      about: {
+        title: "Built for how flats really share money",
+        paragraphs: [
+          "Everyone adds money to the group's budget, spends from it and logs what it was for. If the budget runs out, pay from your own pocket and get paid back when the admin settles up.",
+          "Or let one person hold the money: everyone pays a fixed amount each month, the holder pays the bills, and the month end carries the leftover forward or splits it back.",
+        ],
+        list: {
+          title: "Made for",
+          items: ["Flatmates", "Trips", "Families", "Hostels", "Offices", "Clubs"],
+        },
+      },
+      features: [
+        {
+          icon: "users",
+          title: "Groups for everything",
+          body: "Create a group for your flat, trip or family and invite people with a code.",
+        },
+        {
+          icon: "chart",
+          title: "A live budget",
+          body: "See what's left, who put in what and every expense the moment it's added.",
+        },
+        {
+          icon: "check",
+          title: "Settle up fairly",
+          body: "Pay back pocket spending from the budget, member by member, with one tap.",
+        },
+        {
+          icon: "activity",
+          title: "Nothing slips by",
+          body: "Every add, edit and payment is logged with who did it, and the log can't be changed.",
+        },
+        {
+          icon: "calendar",
+          title: "Month after month",
+          body: "Unspent budget carries into the next list, so nobody loses track of their share.",
+        },
+        {
+          icon: "badge",
+          title: "Rules you can trust",
+          body: "Only the admin settles, and nobody can delete someone else's expense.",
+        },
+      ],
+      steps: [
+        { title: "Create a group", body: "Name it, pick flat, trip or family, and share the invite code." },
+        { title: "Pool and spend", body: "Add money to the budget and log every expense as it happens." },
+        { title: "Settle up", body: "Pay people back from the budget and carry the rest forward." },
+      ],
+      screenshots: screens("flatkitty", 6),
+      trust: ["Sign in with Google", "No ads or tracking", "Visible only to your group", "Delete your data anytime"],
+    },
+    featured: true,
+  },
 ];
 
 export const appPath = (slug: string) => `/apps/${slug}`;

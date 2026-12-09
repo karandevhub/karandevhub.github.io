@@ -1,10 +1,36 @@
 import type { PolicySection, Project } from "@/types";
 import { APP_SUPPORT_EMAIL } from "@/data/projects";
 
+const closingSections = (): PolicySection[] => [
+  {
+    heading: "Changes to this policy",
+    body: 'If this policy changes, the updated version will be posted on this page with a new "Last updated" date.',
+  },
+  {
+    heading: "Contact",
+    body: `If you have any questions about this policy, contact us at ${APP_SUPPORT_EMAIL}.`,
+  },
+];
+
+export function privacyInShort(project: Project): string {
+  return (
+    project.privacy?.collected?.inShort ??
+    "In short: we do not collect, store or share any personal information."
+  );
+}
+
 export function privacySections(project: Project): PolicySection[] {
   const policy = project.privacy;
   if (!policy) {
     return [];
+  }
+  if (policy.collected) {
+    return [
+      ...policy.collected.sections,
+      { heading: "Information stored on your device", body: policy.storedOnDevice },
+      ...(policy.extraSections ?? []),
+      ...closingSections(),
+    ];
   }
   return [
     {
@@ -32,13 +58,6 @@ export function privacySections(project: Project): PolicySection[] {
       heading: "Data sharing and selling",
       body: "We do not share, sell or rent any information to anyone.",
     },
-    {
-      heading: "Changes to this policy",
-      body: 'If this policy changes, the updated version will be posted on this page with a new "Last updated" date.',
-    },
-    {
-      heading: "Contact",
-      body: `If you have any questions about this policy, contact us at ${APP_SUPPORT_EMAIL}.`,
-    },
+    ...closingSections(),
   ];
 }

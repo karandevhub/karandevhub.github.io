@@ -17,6 +17,10 @@ export interface PrivacyPolicy {
   summary: string;
   storedOnDevice: string;
   extraSections?: PolicySection[];
+  collected?: {
+    inShort: string;
+    sections: PolicySection[];
+  };
 }
 
 export type FeatureIcon =

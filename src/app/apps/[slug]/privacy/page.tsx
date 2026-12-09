@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { SEO } from "@/constants";
 import { privacyPath, projects } from "@/data/projects";
-import { privacySections } from "@/lib/privacy";
+import { privacyInShort, privacySections } from "@/lib/privacy";
 
 const withPolicy = projects.filter((p) => p.privacy);
 
@@ -61,7 +61,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ slug: 
 
         <p className="mt-8 leading-relaxed text-text-secondary">
           {project.privacy.summary} This policy explains what information the app uses and how it is
-          handled. In short: we do not collect, store or share any personal information.
+          handled. {privacyInShort(project)}
         </p>
 
         {privacySections(project).map((section) => (
