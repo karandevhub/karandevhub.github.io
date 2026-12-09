@@ -12,6 +12,11 @@ export interface PolicySection {
   body: string;
 }
 
+export interface Terms {
+  lastUpdated: string;
+  sections: PolicySection[];
+}
+
 export interface AccountDeletion {
   requestSubject: string;
   responseDays: number;
@@ -80,6 +85,7 @@ export interface Project {
   links: AppLinks;
   privacy?: PrivacyPolicy;
   accountDeletion?: AccountDeletion;
+  terms?: Terms;
   landing: AppLanding;
   featured: boolean;
 }

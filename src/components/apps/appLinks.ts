@@ -1,5 +1,5 @@
 import type { Project } from "@/types";
-import { deleteAccountPath, privacyUrlOf } from "@/data/projects";
+import { deleteAccountPath, privacyUrlOf, termsPath } from "@/data/projects";
 
 export interface AppLink {
   label: string;
@@ -15,6 +15,7 @@ export function appLinksOf(project: Project): AppLink[] {
     ["App Store", appStore, true],
     ["Website", website, false],
     ["Privacy policy", privacyUrlOf(project), false],
+    ["Terms", project.terms ? termsPath(project.slug) : undefined, false],
     [
       "Delete account",
       project.accountDeletion ? deleteAccountPath(project.slug) : undefined,
