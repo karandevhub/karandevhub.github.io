@@ -307,7 +307,7 @@ export const projects: Project[] = [
           },
           {
             heading: "Keeping and deleting your information",
-            body: `We keep your information while your account is active. To delete your account and the personal information linked to it, email ${APP_SUPPORT_EMAIL} from the email address you sign in with, and we will delete it within 30 days. Expenses you added to a group may stay in that group's records without your name, so the group's totals still add up.`,
+            body: `We keep your information while your account is active. To delete your account and the personal information linked to it, follow the steps at karandevhub.github.io/apps/flatkitty/delete-account or email ${APP_SUPPORT_EMAIL} from the email address you sign in with, and we will delete it within 30 days. Expenses you added to a group may stay in that group's records without your name, so the group's totals still add up.`,
           },
           {
             heading: "Children's privacy",
@@ -319,6 +319,20 @@ export const projects: Project[] = [
           },
         ],
       },
+    },
+    accountDeletion: {
+      requestSubject: "Delete my FlatKitty account",
+      responseDays: 30,
+      deleted: [
+        "Your FlatKitty account and Google sign-in link",
+        "Your name, email address and profile photo",
+        "Your UPI ID, if you added one",
+        "Your membership of every group",
+      ],
+      kept: [
+        "Money and expenses you added to a shared group stay in that group's records without your name, so the other members' totals and settle-ups still add up.",
+        "Everything else linked to your account is deleted within 30 days of your request.",
+      ],
     },
     landing: {
       headline: "Shared money, sorted.",
@@ -388,6 +402,8 @@ export const projects: Project[] = [
 export const appPath = (slug: string) => `/apps/${slug}`;
 
 export const privacyPath = (slug: string) => `${appPath(slug)}/privacy`;
+
+export const deleteAccountPath = (slug: string) => `${appPath(slug)}/delete-account`;
 
 export const privacyUrlOf = (project: Project) =>
   project.links.privacy ?? (project.privacy ? privacyPath(project.slug) : undefined);
