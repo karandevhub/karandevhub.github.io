@@ -1,5 +1,5 @@
 import type { Project } from "@/types";
-import { privacyUrlOf } from "@/data/projects";
+import { deleteAccountPath, privacyUrlOf } from "@/data/projects";
 
 export interface AppLink {
   label: string;
@@ -15,6 +15,11 @@ export function appLinksOf(project: Project): AppLink[] {
     ["App Store", appStore, true],
     ["Website", website, false],
     ["Privacy policy", privacyUrlOf(project), false],
+    [
+      "Delete account",
+      project.accountDeletion ? deleteAccountPath(project.slug) : undefined,
+      false,
+    ],
   ];
   return candidates.flatMap(([label, href, primary]) =>
     href ? [{ label, href, primary, external: href.startsWith("http") }] : [],
