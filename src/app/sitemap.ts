@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { SEO } from "@/constants";
-import { appPath, deleteAccountPath, privacyPath, projects } from "@/data/projects";
+import { appPath, deleteAccountPath, privacyPath, projects, termsPath } from "@/data/projects";
 
 const URL = SEO.url.replace(/\/$/, "");
 
@@ -46,5 +46,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     }));
 
-  return [...routes, ...appPages, ...privacyPages, ...deletionPages, ...blogPosts];
+  const termsPages = projects
+    .filter((p) => p.terms)
+    .map((p) => ({
+      url: `${URL}${termsPath(p.slug)}`,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    }));
+
+  return [...routes, ...appPages, ...privacyPages, ...termsPages, ...deletionPages, ...blogPosts];
 }

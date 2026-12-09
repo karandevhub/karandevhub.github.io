@@ -320,6 +320,59 @@ export const projects: Project[] = [
         ],
       },
     },
+    terms: {
+      lastUpdated: "10 December 2026",
+      sections: [
+        {
+          heading: "Agreeing to these terms",
+          body: "By downloading or using FlatKitty, you agree to these terms. If you don't agree, please don't use the app.",
+        },
+        {
+          heading: "What FlatKitty does",
+          body: "FlatKitty helps groups of people keep track of a shared budget and shared expenses. It is a record-keeping tool. FlatKitty is not a bank, wallet or payment service: it does not hold, move or look after anyone's money, and amounts shown in the app are a record of what group members have entered.",
+        },
+        {
+          heading: "Your account",
+          body: "You sign in with your Google account. You are responsible for keeping access to that account secure and for everything done in FlatKitty while you are signed in. You must be at least 13 years old to use FlatKitty.",
+        },
+        {
+          heading: "Groups and other members",
+          body: "Anyone with a group's invite code can join that group, so share it only with people you trust. The person who creates a group is its admin and can change its settings, remove members and settle its lists. Money and expenses are agreed between group members; FlatKitty does not resolve disagreements between them.",
+        },
+        {
+          heading: "What you add",
+          body: "You are responsible for the names, amounts and other details you add, and for keeping them accurate. Don't use FlatKitty for anything unlawful, to mislead other members, or to harass anyone. Each group's activity log records changes so every member can see who did what.",
+        },
+        {
+          heading: "Payments between members",
+          body: "When you pay another member, you do it outside FlatKitty, for example with cash or a UPI app. If you use the Pay via UPI option, FlatKitty only opens your UPI app with the amount filled in; the payment is between you, your UPI app and your bank. Marking a payment as paid in FlatKitty is a record, not proof that money was sent.",
+        },
+        {
+          heading: "Calculations",
+          body: "FlatKitty works out balances, fair shares, settle-ups and leftovers from the information members enter. Please check important amounts before paying. We are not responsible for losses caused by incorrect or missing entries.",
+        },
+        {
+          heading: "Availability and changes",
+          body: "We work to keep FlatKitty running smoothly, but it is provided as is and may sometimes be unavailable, change or stop. We may update features, or these terms, from time to time.",
+        },
+        {
+          heading: "Ending your use",
+          body: "You can stop using FlatKitty at any time and ask us to delete your account at karandevhub.github.io/apps/flatkitty/delete-account. We may suspend accounts that break these terms or harm other users.",
+        },
+        {
+          heading: "Limitation of liability",
+          body: "To the extent the law allows, FlatKitty and its developer are not liable for any indirect or consequential loss, or for disputes between group members, arising from use of the app.",
+        },
+        {
+          heading: "Privacy",
+          body: "How we handle your information is explained in the FlatKitty privacy policy at karandevhub.github.io/apps/flatkitty/privacy.",
+        },
+        {
+          heading: "Governing law",
+          body: "These terms are governed by the laws of India.",
+        },
+      ],
+    },
     accountDeletion: {
       requestSubject: "Delete my FlatKitty account",
       responseDays: 30,
@@ -402,6 +455,8 @@ export const projects: Project[] = [
 export const appPath = (slug: string) => `/apps/${slug}`;
 
 export const privacyPath = (slug: string) => `${appPath(slug)}/privacy`;
+
+export const termsPath = (slug: string) => `${appPath(slug)}/terms`;
 
 export const deleteAccountPath = (slug: string) => `${appPath(slug)}/delete-account`;
 
