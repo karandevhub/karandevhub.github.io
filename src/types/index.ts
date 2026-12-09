@@ -81,6 +81,7 @@ export interface Project {
   tech: string[];
   icon: string;
   accent: string;
+  supportEmail?: string;
   status: AppStatus;
   links: AppLinks;
   privacy?: PrivacyPolicy;
